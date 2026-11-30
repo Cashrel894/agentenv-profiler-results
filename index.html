@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-profiler-manifest="data/index.json">
+<html lang="zh-CN" data-profiler-manifest="data-scale-32-64-96/index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>32 并发：宿主定时清缓存对照</title>
-  <link rel="stylesheet" href="style.1f1555a0648934d0.css">
-  <script src="app.e18dfa488d1207da.js" defer></script>
+  <title>32 / 64 / 96 并发：轮转启动与 5 秒清缓存对照</title>
+  <link rel="stylesheet" href="style.f044c71506d607ab.css">
+  <script src="app.4a53d980e4c8ce01.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +17,7 @@
       <h1>评测结果</h1>
       <button id="refresh-button" class="secondary" type="button">刷新结果</button>
     </section>
-    <p><a href="scale-32-64-96/">查看 32 / 64 / 96 并发轮转对照</a></p>
+    <p><a href="https://github.com/Cashrel894/agentenv-profiler-results#readme">对照报告</a></p>
     <section class="panel selection-panel" aria-label="结果选择">
       <label class="selector-label" for="scenario-select">评测场景<select id="scenario-select" disabled><option value="">正在读取结果…</option></select></label>
     </section>
@@ -31,6 +31,17 @@
       </section>
       <div class="section-heading"><h2 id="scenario-heading">总体指标</h2><span id="scenario-status" class="badge"></span></div>
       <div id="scenario-metrics" class="metric-grid" aria-label="场景关键指标"></div>
+      <section class="panel sandbox-panel throughput-panel" aria-labelledby="task-throughput-heading">
+        <h3 id="task-throughput-heading">任务吞吐量</h3>
+        <p id="task-throughput-window" class="status-message"></p>
+        <div id="task-throughput-table-wrap" class="table-scroll" hidden>
+          <table class="throughput-table" aria-labelledby="task-throughput-heading" aria-describedby="task-throughput-window">
+            <thead><tr><th scope="col">Benchmark</th><th scope="col">完整任务轮数</th><th scope="col">吞吐量（轮次/min）</th></tr></thead>
+            <tbody id="task-throughput-body"></tbody>
+          </table>
+        </div>
+        <p id="task-throughput-provenance" class="status-message"></p>
+      </section>
       <details id="scenario-details" class="panel metric-details"><summary>场景数据</summary><div id="scenario-detail-content"></div></details>
       <section class="panel sandbox-panel global-timeline-panel" aria-labelledby="global-timeline-heading">
         <h2 id="global-timeline-heading">全局资源时间线</h2>
