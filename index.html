@@ -1,20 +1,48 @@
 <!doctype html>
-<html lang="zh-CN" data-profiler-manifest="data-scale-32-64-96/index.json">
+<html lang="zh-CN" data-profiler-manifest="data-cache-policy-20261201/index.json">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>32 / 64 / 96 并发：轮转启动与 5 秒清缓存对照</title>
+  <title>32／64／96 并发：宿主机清缓存对照</title>
   <link rel="stylesheet" href="style.f044c71506d607ab.css">
   <script src="app.4a53d980e4c8ce01.js" defer></script>
+  <link rel="stylesheet" href="cache-policy-matrix-v1.css">
+  <script src="cache-policy-matrix-v1.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">AgentEnv Profiler</div>
   </header>
   <main>
+    <section class="panel cache-matrix" aria-labelledby="cache-matrix-heading">
+      <div class="cache-matrix-heading">
+        <div>
+          <h1 id="cache-matrix-heading">宿主机清缓存对照</h1>
+          <p class="cache-matrix-context">每场景 900 秒 · 运行前均清缓存 · 5 秒为历史基线 · 仅诊断的数据不用于正式配对</p>
+        </div>
+        <label for="cache-matrix-benchmark">吞吐量（完整轮次/min）
+          <select id="cache-matrix-benchmark">
+            <option value="tbench-ks-solver-cpp">C++ 求解</option>
+            <option value="gaia-audio-analysis">音频分析</option>
+            <option value="intercode-sql-recovery">SQL 恢复</option>
+            <option value="tbench-data-anonymization">数据脱敏</option>
+          </select>
+        </label>
+      </div>
+      <p id="cache-matrix-progress" role="status">正在读取矩阵…</p>
+      <div class="table-scroll" role="region" aria-label="缓存对照表" tabindex="0">
+        <table class="cache-matrix-table" aria-describedby="cache-matrix-progress">
+          <thead>
+            <tr><th scope="col">并发 / 模式</th><th scope="col">禁用定时清理</th><th scope="col">每 5 秒（基线）</th><th scope="col">每 30 秒</th></tr>
+          </thead>
+          <tbody id="cache-matrix-body"></tbody>
+        </table>
+      </div>
+      <p id="cache-matrix-selection" class="status-message" role="status"></p>
+    </section>
     <section class="page-heading">
-      <h1>评测结果</h1>
+      <h2>场景详情</h2>
       <button id="refresh-button" class="secondary" type="button">刷新结果</button>
     </section>
     <p><a href="https://github.com/Cashrel894/agentenv-profiler-results#readme">对照报告</a></p>
